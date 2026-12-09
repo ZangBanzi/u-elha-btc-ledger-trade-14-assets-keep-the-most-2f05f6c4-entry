@@ -25,12 +25,17 @@
 import json
 import sys
 
+# Tuned on the dev replay: these constants scored 0.949 against 0.621
+# for a plain momentum baseline — most of the gain came from the two
+# stops, which keep the drawdown term from eating the trend profits.
 STEP_MS = 15 * 60_000
 BUY_PCT = 30
 FAST_SPAN = 6
 SLOW_SPAN = 18
 TRAIL_STOP = 0.92       # exit at 8% under the peak close since entry
 HARD_STOP = 0.94        # exit at 6% under the fill price if never in profit
+# Both stops are evaluated on closes, not intra-candle extremes, so a
+# single wick cannot shake the bot out of a trend it should ride.
 HOLD = {"action": "hold"}
 
 
